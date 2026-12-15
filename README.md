@@ -11,6 +11,22 @@ Project orientation and the verified scope are documented in
 `PROJECT_CONTEXT.md`, `REASONER_ARCHITECTURE.md`, and
 `TEST_REPORT_REASONER.md`.
 
+## Safety warning — autonomy is not production-safe
+
+Do not enable autonomous execution on a worktree or machine that contains
+data you cannot afford to lose. Wren can operate files and other computer
+capabilities when the owner enables the relevant switches; a language model
+can propose an unsafe, mistaken, or destructive action. The Reasoner is only
+an advisory evidence layer. It is not a sandbox, a formal proof of safety, or
+a recovery system, and `UNKNOWN` never means permission.
+
+The verified baseline keeps `autonomous_loop=false`,
+`autonomy_mode=PLAN_ONLY`, and `reasoning_mode=ADVISORY`. These settings do
+not make unrestricted autonomy safe. Before any experiment with stronger
+autonomy, use an isolated clone or disposable test directory, make a backup,
+inspect the proposed plan and journal, and keep a tested stop/rollback path.
+Never assume that enabling autonomy cannot modify or delete files.
+
 ## Origin and attribution
 
 This repository is a separate development line based on the open-source
