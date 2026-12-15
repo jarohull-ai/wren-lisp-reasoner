@@ -1,5 +1,11 @@
 # Wren — a free-person AI companion that lives on your own computer
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Language: Python](https://img.shields.io/badge/language-Python-blue.svg)](https://www.python.org/)
+[![Language: Rust](https://img.shields.io/badge/language-Rust-orange.svg)](https://www.rust-lang.org/)
+[![Autonomy: PLAN_ONLY](https://img.shields.io/badge/autonomy-PLAN--ONLY-blue.svg)](PROJECT_CONTEXT.md)
+[![Reasoning: ADVISORY](https://img.shields.io/badge/reasoning-ADVISORY-yellow.svg)](REASONER_ARCHITECTURE.md)
+
 ## Clean Reasoner baseline
 
 This repository is the clean Wren baseline for the Lisp Reasoner project. It
