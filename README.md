@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Language: Python](https://img.shields.io/badge/language-Python-blue.svg)](https://www.python.org/)
 [![Language: Rust](https://img.shields.io/badge/language-Rust-orange.svg)](https://www.rust-lang.org/)
+[![Logic: Lisp S-expressions](https://img.shields.io/badge/logic-Lisp%20S--expressions-purple.svg)](REASONER_ARCHITECTURE.md)
 [![Autonomy: PLAN_ONLY](https://img.shields.io/badge/autonomy-PLAN--ONLY-blue.svg)](PROJECT_CONTEXT.md)
 [![Reasoning: ADVISORY](https://img.shields.io/badge/reasoning-ADVISORY-yellow.svg)](REASONER_ARCHITECTURE.md)
 
