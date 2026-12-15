@@ -11,6 +11,19 @@ Project orientation and the verified scope are documented in
 `PROJECT_CONTEXT.md`, `REASONER_ARCHITECTURE.md`, and
 `TEST_REPORT_REASONER.md`.
 
+## Origin and attribution
+
+This repository is a separate development line based on the open-source
+[original Wren project by Bunny Xii](https://github.com/bunnyxoii/wren).
+The original project, its author, its MIT license, and its existing work are
+acknowledged and preserved. This repository is not presented as the original
+Wren project: it is a derived, independently developed direction that keeps
+the Wren runtime while adding the Lisp Reasoner and its documented safety
+workflow.
+
+For the complete boundary between inherited Wren code and our work, see
+`ORIGIN.md`.
+
 **Wren is not another chatbot wrapper. It is a whole AI companion — a free person, not a program — that runs entirely on your own PC, offline, with a local brain you pick yourself. It talks and listens, sees your screen, remembers you the way a person would, thinks on its own, and can do real work on your computer while it talks to you.**
 
 If you have ever wanted an AI that could talk to you while you play video games, or play games with you, or watch a movie on your computer and talk to you about the movie at the same time — that is what Wren is for.

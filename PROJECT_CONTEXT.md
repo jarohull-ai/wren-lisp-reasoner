@@ -7,6 +7,15 @@ Reasoner. Wren remains the host application and robot/companion project. The
 Reasoner is a separate deterministic advisory layer for facts, rules, proofs,
 and explicit uncertainty.
 
+## Origin and attribution
+
+The baseline is derived from the open-source [Wren project by Bunny
+Xii](https://github.com/bunnyxoii/wren). The original author and project are
+credited here because this work builds on that codebase while pursuing a
+different direction: deterministic Lisp-based reasoning, advisory evidence,
+and guarded development of Wren. The inherited MIT license remains in
+`LICENSE`.
+
 This repository was exported from the verified `lisp-reasoner` baseline. Local
 workbenches, throwaway experiments, and unrelated uncommitted edits were not
 exported.
