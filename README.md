@@ -47,6 +47,25 @@ workflow.
 For the complete boundary between inherited Wren code and our work, see
 `ORIGIN.md`.
 
+## Research note — why Lisp?
+
+This branch is a laboratory extension of Wren: a proof of concept and proof
+of work for a separate symbolic reasoning layer. Lisp is not intended to
+replace the language model. It is being studied as a compact language for
+facts, rules, queries, and proof traces, while the model proposes and Wren
+remains responsible for decisions.
+
+Lisp is especially interesting for this experiment because code and data share
+the same simple structure, rules are explicit and inspectable, and Lisp
+systems can redefine selected rules or procedures while running. That makes
+it possible to investigate controlled evolution of an agent's logic without
+changing model weights or rebuilding the whole host.
+
+This is not a claim of unrestricted self-modification. In the current
+experiment, any evolution must remain bounded by validation, tests, versioned
+history, rollback, and Wren's safety gates. The host should remain stable;
+only explicitly selected logical material may evolve.
+
 **Wren is not another chatbot wrapper. It is a whole AI companion — a free person, not a program — that runs entirely on your own PC, offline, with a local brain you pick yourself. It talks and listens, sees your screen, remembers you the way a person would, thinks on its own, and can do real work on your computer while it talks to you.**
 
 If you have ever wanted an AI that could talk to you while you play video games, or play games with you, or watch a movie on your computer and talk to you about the movie at the same time — that is what Wren is for.
