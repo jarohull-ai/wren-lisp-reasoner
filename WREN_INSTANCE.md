@@ -8,16 +8,15 @@ have to infer which application is Wren from appearance.
 The one Linux Wren instance to inspect is:
 
 ```text
-Root:  /home/jaro/Work/wren
-App:   /home/jaro/Work/wren/ui_qt/build/wren-qt
+Root:  /home/jaro/Work/wren-lisp-reasoner
+App:   /home/jaro/Work/wren-lisp-reasoner/ui_qt/build/wren-qt
 Class: wren-qt
 Title: W R E N · Linux Glass UI / Ollama Heartbeat
-Bridge: /home/jaro/Work/wren/tools/qt_bridge.py
+Bridge: /home/jaro/Work/wren-lisp-reasoner/tools/qt_bridge.py
 ```
 
-The clean repository at `/home/jaro/Work/wren-lisp-reasoner` is the archived
-development baseline and documentation project. It is not automatically the
-process currently visible on the desktop.
+The original `/home/jaro/Work/wren` repository is the historical laboratory.
+It is not the active process and must not be selected for new work.
 
 ## Identification rule
 

@@ -3,15 +3,16 @@
 ## Canonical live instance
 
 When the task concerns the currently running Linux Wren, use the instance
-started from the original working tree:
+started from the clean active project:
 
-- project root: `/home/jaro/Work/wren`
-- binary: `/home/jaro/Work/wren/ui_qt/build/wren-qt`
-- bridge: `/home/jaro/Work/wren/tools/qt_bridge.py`
+- project root: `/home/jaro/Work/wren-lisp-reasoner`
+- binary: `/home/jaro/Work/wren-lisp-reasoner/ui_qt/build/wren-qt`
+- bridge: `/home/jaro/Work/wren-lisp-reasoner/tools/qt_bridge.py`
 - Hyprland class: `wren-qt`
 - window title: `W R E N · Linux Glass UI / Ollama Heartbeat`
 
-This is the canonical live Wren instance for observation and screenshots.
+This is the canonical live Wren instance for observation and screenshots. The
+original `/home/jaro/Work/wren` tree is historical laboratory material.
 
 ## Do not confuse these with Wren
 
