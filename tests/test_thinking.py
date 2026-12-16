@@ -90,6 +90,22 @@ def test_parse_failure_gets_one_repair_attempt_then_can_continue(tmp_path):
     assert result["stopped"] is None
 
 
+def test_parse_failure_after_read_returns_last_safe_observation(tmp_path):
+    brain = _scripted_brain([
+        {"thought": "I will list the directory.",
+         "action": {"tool": "list_files", "args": {"dir": "."}}},
+        "The directory is listed, but I forgot the required JSON.",
+    ])
+
+    result = thinking.run_react(
+        "List the repository root.", brain,
+        ctx=_ctx(tmp_path), store=fm.empty_store(), max_steps=4)
+
+    assert result["ok"] is True
+    assert result["stopped"] == "parse_fallback"
+    assert "read-only tool list_files completed" in result["answer"]
+
+
 # --- The ReAct loop -------------------------------------------------------
 
 

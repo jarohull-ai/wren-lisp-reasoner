@@ -795,6 +795,22 @@ def _summary_from_steps(task, steps):
         return "Stopped partway through the task."
 
 
+def _read_only_fallback(steps):
+    """Return the last successful observation from a safe read tool."""
+    safe_tools = {"read_file", "list_files", "search_memory", "recall",
+                  "ground"}
+    for step in reversed(steps or []):
+        if step.get("ok") and step.get("tool") in safe_tools:
+            tool = step.get("tool")
+            observation = (step.get("observation") or "").strip()
+            return (
+                "The read-only tool %s completed, but the model did not "
+                "provide a final structured summary.\n\n%s"
+                % (tool, observation or "(empty result)")
+            )
+    return ""
+
+
 def run_react(task, generate_fn, ctx=None, max_steps=None,
               confirm_fn=None, store=None, base=None,
               screen_caption=None, embedder=None, files_db=None,
@@ -891,6 +907,14 @@ def run_react(task, generate_fn, ctx=None, max_steps=None,
                               "ok": False})
                 history.append("Observation: %s" % observation)
                 if parse_failures >= 2:
+                    fallback = ""
+                    if awaiting_confirmation is None:
+                        fallback = _read_only_fallback(steps)
+                    if fallback:
+                        return {"ok": True, "answer": fallback,
+                                "steps": steps,
+                                "stopped": "parse_fallback",
+                                "question": None}
                     return {"ok": False,
                             "answer": _summary_from_steps(task, steps),
                             "steps": steps, "stopped": "parse",
