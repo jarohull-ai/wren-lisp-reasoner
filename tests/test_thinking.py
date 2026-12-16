@@ -103,7 +103,24 @@ def test_parse_failure_after_read_returns_last_safe_observation(tmp_path):
 
     assert result["ok"] is True
     assert result["stopped"] == "parse_fallback"
-    assert "read-only tool list_files completed" in result["answer"]
+    assert "read-only tool list_files returned" in result["answer"]
+
+
+def test_parse_failure_after_missing_read_returns_tool_error(tmp_path):
+    brain = _scripted_brain([
+        {"thought": "I will read the file.",
+         "action": {"tool": "read_file",
+                     "args": {"path": "missing.txt"}}},
+        "I should have returned JSON.",
+    ])
+
+    result = thinking.run_react(
+        "Check the missing file.", brain,
+        ctx=_ctx(tmp_path), store=fm.empty_store(), max_steps=4)
+
+    assert result["ok"] is True
+    assert result["stopped"] == "parse_fallback"
+    assert "There is no file" in result["answer"]
 
 
 # --- The ReAct loop -------------------------------------------------------

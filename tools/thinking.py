@@ -796,16 +796,16 @@ def _summary_from_steps(task, steps):
 
 
 def _read_only_fallback(steps):
-    """Return the last successful observation from a safe read tool."""
+    """Return the last observation from a safe read tool."""
     safe_tools = {"read_file", "list_files", "search_memory", "recall",
                   "ground"}
     for step in reversed(steps or []):
-        if step.get("ok") and step.get("tool") in safe_tools:
+        if step.get("tool") in safe_tools:
             tool = step.get("tool")
             observation = (step.get("observation") or "").strip()
             return (
-                "The read-only tool %s completed, but the model did not "
-                "provide a final structured summary.\n\n%s"
+                "The read-only tool %s returned the following result, but "
+                "the model did not provide a final structured summary.\n\n%s"
                 % (tool, observation or "(empty result)")
             )
     return ""
