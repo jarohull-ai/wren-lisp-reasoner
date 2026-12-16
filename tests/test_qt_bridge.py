@@ -121,6 +121,48 @@ def test_prove_is_manual_and_exposes_unknown(isolated_paths, monkeypatch):
     assert '"status": "UNKNOWN"' in response["reply"]
 
 
+def test_reason_v1_is_explicit_and_read_only(isolated_paths, monkeypatch):
+    monkeypatch.setattr(
+        qb,
+        "_handle_reason_v1",
+        lambda atom, command: {
+            "ok": True,
+            "cmd": "chat",
+            "reply": '{"protocol": "wren-reasoner/1", "status": "OK"}',
+            "model": "reasoner-v1",
+            "rule_only": True,
+            "latency_ms": 0.0,
+        },
+    )
+
+    response = qb._handle_chat('/reason-v1 (reasoner-plan-ready "true")')
+
+    assert response["ok"] is True
+    assert response["model"] == "reasoner-v1"
+    assert '"protocol": "wren-reasoner/1"' in response["reply"]
+
+
+def test_prove_v1_is_explicit_and_read_only(isolated_paths, monkeypatch):
+    monkeypatch.setattr(
+        qb,
+        "_handle_reason_v1",
+        lambda atom, command: {
+            "ok": True,
+            "cmd": "chat",
+            "reply": '{"protocol": "wren-reasoner/1", "status": "OK", "body": "proof"}',
+            "model": "reasoner-v1",
+            "rule_only": True,
+            "latency_ms": 0.0,
+        },
+    )
+
+    response = qb._handle_chat('/prove-v1 (reasoner-plan-ready "true")')
+
+    assert response["ok"] is True
+    assert response["model"] == "reasoner-v1"
+    assert '"body": "proof"' in response["reply"]
+
+
 def test_chat_exposes_generation_error(isolated_paths, monkeypatch):
     from gui import chat as gui_chat
 

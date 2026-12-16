@@ -253,6 +253,27 @@ def _handle_reason_prove(atom: str) -> dict:
     }
 
 
+def _handle_reason_v1(atom: str, command: str) -> dict:
+    """Manual read-only call to the opt-in canonical Reasoner v1 worker."""
+    from tools.reasoner_advisory import validate_atom
+    from tools.reasoner_v1_client import ReasonerV1Client
+
+    atom = (atom or "").strip()
+    valid, error = validate_atom(atom)
+    if not valid:
+        payload = {"status": "ERROR", "error": f"nieprawidłowy atom: {error}"}
+    else:
+        payload = ReasonerV1Client().execute(command, atom)
+    return {
+        "ok": payload.get("status") == "OK",
+        "cmd": "chat",
+        "reply": json.dumps(payload, ensure_ascii=False, sort_keys=True),
+        "model": "reasoner-v1",
+        "rule_only": True,
+        "latency_ms": 0.0,
+    }
+
+
 def _handle_reason_refresh() -> dict:
     from tools.reasoner_snapshot import refresh_snapshot
 
@@ -2093,8 +2114,16 @@ def _handle_chat(text: str) -> dict:
         res = _handle_reason_once(stripped[7:].strip())
         _append_chat_history(stripped, res.get("reply") or "")
         return res
+    if stripped.lower().startswith("/reason-v1 ") or stripped.lower() == "/reason-v1":
+        res = _handle_reason_v1(stripped[10:].strip(), "QUERY")
+        _append_chat_history(stripped, res.get("reply") or "")
+        return res
     if stripped.lower().startswith("/prove ") or stripped.lower() == "/prove":
         res = _handle_reason_prove(stripped[6:].strip())
+        _append_chat_history(stripped, res.get("reply") or "")
+        return res
+    if stripped.lower().startswith("/prove-v1 ") or stripped.lower() == "/prove-v1":
+        res = _handle_reason_v1(stripped[9:].strip(), "PROVE")
         _append_chat_history(stripped, res.get("reply") or "")
         return res
     if stripped.lower() == "/reason-refresh":
