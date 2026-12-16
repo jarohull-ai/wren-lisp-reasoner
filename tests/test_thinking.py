@@ -59,6 +59,37 @@ def _ctx(tmp_path, store=None):
             "tasks_path": str(tmp_path / "desktop" / "tasks.md")}
 
 
+def test_parse_action_accepts_json_embedded_in_prose_or_fence():
+    action = {
+        "thought": "I will inspect the file.",
+        "action": {"tool": "read_file", "args": {"path": "README.md"}},
+    }
+    raw = "Here is the action:\n```json\n" + json.dumps(action) + "\n```"
+
+    thought, tool, args = thinking._parse_action(raw)
+
+    assert thought == action["thought"]
+    assert tool == "read_file"
+    assert args == {"path": "README.md"}
+
+
+def test_parse_failure_gets_one_repair_attempt_then_can_continue(tmp_path):
+    store = _store_with(["User likes espresso."])
+    brain = _scripted_brain([
+        "I need to inspect memory first.",
+        {"thought": "Now I will answer.",
+         "action": {"tool": "final", "args": {"answer": "Done."}}},
+    ])
+
+    result = thinking.run_react(
+        "Check the memory and answer.", brain,
+        ctx=_ctx(tmp_path, store), store=store)
+
+    assert result["ok"] is True
+    assert result["answer"] == "Done."
+    assert result["stopped"] is None
+
+
 # --- The ReAct loop -------------------------------------------------------
 
 

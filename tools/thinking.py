@@ -743,28 +743,33 @@ def _parse_action(raw_text):
         raw = (raw_text or "").strip()
         if not raw:
             return None, None, None
-        m = _ACTION_RE.search(raw)
-        if not m:
-            return None, None, None
-        data = json.loads(m.group(0))
-        if not isinstance(data, dict):
-            return None, None, None
-        thought = (data.get("thought") or "").strip()
-        action = data.get("action")
-        if isinstance(action, str):
-            # {"thought": ..., "action": "final"} — no args.
-            return thought, action, {}
-        if not isinstance(action, dict):
-            return None, None, None
-        tool = (action.get("tool") or "").strip()
-        args = action.get("args")
-        if args is None:
-            args = {}
-        if not isinstance(args, dict):
-            return None, None, None
-        if not tool:
-            return None, None, None
-        return thought, tool, args
+        decoder = json.JSONDecoder()
+        # Accept prose or a fenced JSON object around the response, but
+        # never execute anything until a complete object parses.
+        for start, char in enumerate(raw):
+            if char != "{":
+                continue
+            try:
+                data, _end = decoder.raw_decode(raw[start:])
+            except (ValueError, TypeError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            thought = (data.get("thought") or "").strip()
+            action = data.get("action")
+            if isinstance(action, str):
+                # {"thought": ..., "action": "final"} — no args.
+                return thought, action, {}
+            if not isinstance(action, dict):
+                continue
+            tool = (action.get("tool") or "").strip()
+            args = action.get("args")
+            if args is None:
+                args = {}
+            if not isinstance(args, dict) or not tool:
+                continue
+            return thought, tool, args
+        return None, None, None
     except Exception:
         return None, None, None
 
@@ -864,6 +869,13 @@ def run_react(task, generate_fn, ctx=None, max_steps=None,
                 prompt += "\n\nSo far:\n" + "\n".join(history)
             prompt += ("\n\nReply with ONE JSON object: your "
                        "thought, then your one action.")
+            if parse_failures:
+                prompt += (
+                    "\n\nREPAIR REQUIRED: your previous response did "
+                    "not parse. Return ONLY one valid JSON object, with "
+                    "double-quoted keys and values; no Markdown, prose, "
+                    "or code fence."
+                )
             raw = _call_brain(generate_fn, prompt)
             thought, tool, args = _parse_action(raw)
             if tool is None:
