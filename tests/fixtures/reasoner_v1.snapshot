@@ -1,0 +1,3 @@
+(fact :id "f-plan-file-exists" :subject "wren" :relation "file-exists" :object "tests/fixtures/test.txt" :source "test-fixture")
+(fact :id "f-plan-file-readable" :subject "wren" :relation "file-readable" :object "tests/fixtures/test.txt" :source "test-fixture")
+(rule :id "r-plan-ready" :premises ((file-exists "tests/fixtures/test.txt") (file-readable "tests/fixtures/test.txt")) :conclusion (plan-ready "true"))
