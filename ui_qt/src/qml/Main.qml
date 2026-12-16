@@ -985,8 +985,14 @@ ApplicationWindow {
             }
             Repeater {
                 model: [
-                    { cmd: "/do check disk usage with df -h", desc: "Run a Linux terminal task via Goose (needs Goose hands ON)" },
-                    { cmd: "/do git status && git log -5 --oneline", desc: "Inspect git repo status and recent commits" },
+                    { cmd: "/think sprawdź read-only strukturę repozytorium", desc: "Read-only reasoning with file/list tools; no write without confirmation" },
+                    { cmd: "/reason-v1 (reasoner-plan-ready \"true\")", desc: "Read-only Reasoner v1 query with coverage" },
+                    { cmd: "/prove-v1 (reasoner-plan-ready \"true\")", desc: "Read-only Reasoner v1 proof with used facts and rules" },
+                    { cmd: "/reason-shadow (file-exists \"missing.txt\")", desc: "Run Reasoner v1 as shadow evidence; decision remains unchanged" },
+                    { cmd: "/reason-refresh", desc: "Refresh and write the runtime snapshot; use only when an update is intended" },
+                    { cmd: "/reason (fan \"on\")", desc: "Legacy read-only Reasoner query" },
+                    { cmd: "/prove (fan \"on\")", desc: "Legacy read-only proof query" },
+                    { cmd: "/do check disk usage with df -h", desc: "Run an operational terminal task via Goose (needs Goose hands ON)" },
                     { cmd: "Remember that ", desc: "Save a permanent fact to Forever Memory" },
                     { cmd: "Forget ", desc: "Remove a topic from Forever Memory" },
                     { cmd: "Calculate 24 * 60 * 7", desc: "Exact deterministic math (no hallucination)" },
