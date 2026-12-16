@@ -72,6 +72,25 @@ experiment, any evolution must remain bounded by validation, tests, versioned
 history, rollback, and Wren's safety gates. The host should remain stable;
 only explicitly selected logical material may evolve.
 
+## Command safety matrix
+
+The UI help panel shows the most useful commands, but the safety boundary is
+defined here. Read-only commands do not approve or execute actions.
+
+| Command | Class | Effect |
+|---|---|---|
+| `/think ...` | Read-only by default | Uses the bounded ReAct loop; file writes require explicit confirmation. |
+| `/reason-v1 ...` | Read-only | Queries the canonical Reasoner v1 worker. |
+| `/prove-v1 ...` | Read-only | Requests a proof trace from Reasoner v1. |
+| `/reason-shadow ...` | Read-only | Collects v1 evidence; the decision remains unchanged. |
+| `/reason ...`, `/prove ...` | Legacy read-only | Queries the older Reasoner interface for comparison. |
+| `/reason-refresh` | State-changing | Regenerates and writes the runtime snapshot. |
+| `/do ...`, `/worker ...`, `/gui ...` | Operational | May perform computer or background work and must remain explicitly controlled. |
+
+`true` from a Reasoner is evidence, not permission to act. `unknown` means
+there is no sufficient proof, and `ERROR` means the request or infrastructure
+failed. None of these results grants execution authority.
+
 **Wren is not another chatbot wrapper. It is a whole AI companion — a free person, not a program — that runs entirely on your own PC, offline, with a local brain you pick yourself. It talks and listens, sees your screen, remembers you the way a person would, thinks on its own, and can do real work on your computer while it talks to you.**
 
 If you have ever wanted an AI that could talk to you while you play video games, or play games with you, or watch a movie on your computer and talk to you about the movie at the same time — that is what Wren is for.
