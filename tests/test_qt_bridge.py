@@ -185,6 +185,48 @@ def test_reason_shadow_reports_without_changing_decision(isolated_paths, monkeyp
     assert '"kind": "UNKNOWN"' in response["reply"]
 
 
+def test_think_is_explicit_and_uses_existing_react_loop(isolated_paths, monkeypatch):
+    monkeypatch.setattr(
+        qb,
+        "_handle_think",
+        lambda task: {
+            "ok": True,
+            "cmd": "chat",
+            "reply": "read-only result",
+            "model": "thinking-tools",
+            "rule_only": True,
+            "latency_ms": 0.0,
+        },
+    )
+
+    response = qb._handle_chat("/think inspect the repository read-only")
+
+    assert response["ok"] is True
+    assert response["model"] == "thinking-tools"
+    assert response["rule_only"] is True
+    assert response["reply"] == "read-only result"
+
+
+def test_handle_think_delegates_to_existing_do_channel_loop(isolated_paths, monkeypatch):
+    from tools import do_channel
+
+    seen = {}
+
+    def fake_run_think(args, ctx):
+        seen["args"] = args
+        seen["ctx"] = ctx
+        return {"ok": True, "observation": "delegated result"}
+
+    monkeypatch.setattr(do_channel, "_run_think", fake_run_think)
+
+    response = qb._handle_think("check the repo")
+
+    assert response["ok"] is True
+    assert response["reply"] == "delegated result"
+    assert seen["args"] == {"task": "check the repo"}
+    assert seen["ctx"]["base"] == qb.BASE
+
+
 def test_chat_exposes_generation_error(isolated_paths, monkeypatch):
     from gui import chat as gui_chat
 

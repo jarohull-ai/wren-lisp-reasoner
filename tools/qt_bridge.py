@@ -310,6 +310,31 @@ def _handle_reason_shadow(atom: str) -> dict:
     }
 
 
+def _handle_think(task: str) -> dict:
+    """Run the existing read-only-capable ReAct loop on explicit request."""
+    from tools import do_channel
+
+    task = (task or "").strip()
+    result = do_channel._run_think(
+        {"task": task},
+        {"base": BASE},
+    )
+    if result.get("ok"):
+        reply = result.get("observation") or ""
+    else:
+        reply = result.get("error") or result.get("observation") or (
+            "Thinking loop failed."
+        )
+    return {
+        "ok": bool(result.get("ok")),
+        "cmd": "chat",
+        "reply": reply,
+        "model": "thinking-tools",
+        "rule_only": True,
+        "latency_ms": 0.0,
+    }
+
+
 def _handle_reason_refresh() -> dict:
     from tools.reasoner_snapshot import refresh_snapshot
 
@@ -2156,6 +2181,10 @@ def _handle_chat(text: str) -> dict:
         return res
     if stripped.lower().startswith("/reason-shadow ") or stripped.lower() == "/reason-shadow":
         res = _handle_reason_shadow(stripped[15:].strip())
+        _append_chat_history(stripped, res.get("reply") or "")
+        return res
+    if stripped.lower().startswith("/think ") or stripped.lower() == "/think":
+        res = _handle_think(stripped[6:].strip())
         _append_chat_history(stripped, res.get("reply") or "")
         return res
     if stripped.lower().startswith("/prove ") or stripped.lower() == "/prove":
