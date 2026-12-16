@@ -34,6 +34,11 @@ autonomy, use an isolated clone or disposable test directory, make a backup,
 inspect the proposed plan and journal, and keep a tested stop/rollback path.
 Never assume that enabling autonomy cannot modify or delete files.
 
+The new reasoning and tool paths are still being tested under controlled,
+read-only and confirmation-gated conditions. We are loosening the safety
+harness gradually, based on observed results — not removing the guardrails
+all at once.
+
 ## Origin and attribution
 
 This repository is a separate development line based on the open-source
