@@ -274,6 +274,42 @@ def _handle_reason_v1(atom: str, command: str) -> dict:
     }
 
 
+def _handle_reason_shadow(atom: str) -> dict:
+    """Run v1 in explicit shadow mode; record/display evidence only."""
+    from dataclasses import asdict
+
+    from tools.reasoner_advisory import validate_atom
+    from tools.reasoner_v1_client import ReasonerV1Client
+    from tools.reasoner_v1_result import normalize_response
+
+    atom = (atom or "").strip()
+    valid, error = validate_atom(atom)
+    if not valid:
+        payload = {"status": "ERROR", "error": f"nieprawidłowy atom: {error}"}
+        normalized = {"kind": "ERROR", "error_code": "VALIDATION"}
+    else:
+        payload = ReasonerV1Client().query(atom)
+        normalized = asdict(normalize_response(payload))
+    reply = json.dumps(
+        {
+            "shadow": True,
+            "decision": "unchanged",
+            "raw": payload,
+            "normalized": normalized,
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    return {
+        "ok": payload.get("status") == "OK",
+        "cmd": "chat",
+        "reply": reply,
+        "model": "reasoner-v1-shadow",
+        "rule_only": True,
+        "latency_ms": 0.0,
+    }
+
+
 def _handle_reason_refresh() -> dict:
     from tools.reasoner_snapshot import refresh_snapshot
 
@@ -2116,6 +2152,10 @@ def _handle_chat(text: str) -> dict:
         return res
     if stripped.lower().startswith("/reason-v1 ") or stripped.lower() == "/reason-v1":
         res = _handle_reason_v1(stripped[10:].strip(), "QUERY")
+        _append_chat_history(stripped, res.get("reply") or "")
+        return res
+    if stripped.lower().startswith("/reason-shadow ") or stripped.lower() == "/reason-shadow":
+        res = _handle_reason_shadow(stripped[15:].strip())
         _append_chat_history(stripped, res.get("reply") or "")
         return res
     if stripped.lower().startswith("/prove ") or stripped.lower() == "/prove":

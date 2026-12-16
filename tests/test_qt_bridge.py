@@ -163,6 +163,28 @@ def test_prove_v1_is_explicit_and_read_only(isolated_paths, monkeypatch):
     assert '"body": "proof"' in response["reply"]
 
 
+def test_reason_shadow_reports_without_changing_decision(isolated_paths, monkeypatch):
+    monkeypatch.setattr(
+        qb,
+        "_handle_reason_shadow",
+        lambda atom: {
+            "ok": True,
+            "cmd": "chat",
+            "reply": '{"decision": "unchanged", "normalized": {"kind": "UNKNOWN"}, "shadow": true}',
+            "model": "reasoner-v1-shadow",
+            "rule_only": True,
+            "latency_ms": 0.0,
+        },
+    )
+
+    response = qb._handle_chat('/reason-shadow (file-exists "missing.txt")')
+
+    assert response["ok"] is True
+    assert response["model"] == "reasoner-v1-shadow"
+    assert '"decision": "unchanged"' in response["reply"]
+    assert '"kind": "UNKNOWN"' in response["reply"]
+
+
 def test_chat_exposes_generation_error(isolated_paths, monkeypatch):
     from gui import chat as gui_chat
 
